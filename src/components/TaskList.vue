@@ -1,0 +1,44 @@
+<script setup lang="ts">
+import TaskItem from './TaskItem.vue'
+import type { Filter, Task } from '../types/task'
+
+defineProps<{
+  tasks: Task[]
+  currentFilter: Filter
+}>()
+
+const emit = defineEmits<{
+  deleteTask: [id: number]
+  toggleTask: [id: number]
+}>()
+</script>
+
+<template>
+  <p v-if="tasks.length === 0" class="empty-message">
+    <span v-if="currentFilter === 'all'">No tasks yet.</span>
+    <span v-else-if="currentFilter === 'active'">No active tasks.</span>
+    <span v-else>No completed tasks.</span>
+  </p>
+  <ul v-else class="task-list">
+    <TaskItem
+      v-for="task in tasks"
+      :key="task.id"
+      :task="task"
+      @delete-task="emit('deleteTask', $event)"
+      @toggle-task="emit('toggleTask', $event)"
+    />
+  </ul>
+</template>
+<style scoped>
+.task-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.empty-message {
+  color: #666;
+  margin-top: 20px;
+}
+</style>
