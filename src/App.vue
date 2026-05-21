@@ -1,12 +1,25 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import TaskForm from './components/TaskForm.vue';
 import TaskList from './components/TaskList.vue';
 import TaskFilter from './components/TaskFilter.vue';
 import type { Filter, Task, NewTask } from './types/task'
 
-const tasks = ref<Task[]>([])
+const STORAGE_KEY = 'daily-task-tracker-tasks'
+const savedTasks = localStorage.getItem(STORAGE_KEY)
+
+const tasks = ref<Task[]>(savedTasks ? JSON.parse(savedTasks) : [])
+
 const currentFilter = ref<Filter>('all')
+
+// Save tasks to localStorage whenever tasks change
+watch(
+  tasks,
+  (newTasks) => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(newTasks))
+  },
+  { deep: true }
+)
 
 const filteredTasks = computed(() => {
   if (currentFilter.value === 'active') {
@@ -48,6 +61,14 @@ const completedCount = computed(() => {
 const activeCount = computed(() => {
   return tasks.value.filter((task) => !task.completed).length
 })
+
+const clearCompletedTasks = () => {
+  tasks.value = tasks.value.filter((task) => !task.completed)
+}
+
+const handleChangeFilter = (filter: Filter) => {
+  currentFilter.value = filter
+}
 </script>
 <template>
   <main class="app">
@@ -60,8 +81,13 @@ const activeCount = computed(() => {
       <p>Completed tasks: {{ completedCount }}</p>
       <p>Active tasks: {{ activeCount }}</p>
     </section>
-    <p>Current filter: {{ currentFilter }}</p>
-    <TaskFilter :current-filter="currentFilter" @change-filter="currentFilter = $event" />
+    <button :disabled="completedCount === 0" @click="clearCompletedTasks">
+      Clear completed
+    </button>
+    <TaskFilter
+      :current-filter="currentFilter"
+      @change-filter="handleChangeFilter"
+    />
 
     <TaskList :tasks="filteredTasks" :current-filter="currentFilter" @delete-task="handleDeleteTask"
       @toggle-task="handleToggleTask" />
@@ -79,5 +105,9 @@ const activeCount = computed(() => {
   display: flex;
   gap: 16px;
   margin: 16px 0;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 </style>
