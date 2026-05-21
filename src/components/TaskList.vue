@@ -10,6 +10,7 @@ defineProps<{
 const emit = defineEmits<{
   deleteTask: [id: number]
   toggleTask: [id: number]
+  editTask: [id: number]
 }>()
 </script>
 
@@ -26,6 +27,7 @@ const emit = defineEmits<{
       :task="task"
       @delete-task="emit('deleteTask', $event)"
       @toggle-task="emit('toggleTask', $event)"
+      @edit-task="emit('editTask', $event)"
     />
   </ul>
 </template>

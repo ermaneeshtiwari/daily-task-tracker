@@ -10,7 +10,12 @@ const savedTasks = localStorage.getItem(STORAGE_KEY)
 
 const tasks = ref<Task[]>(savedTasks ? JSON.parse(savedTasks) : [])
 
+const editingTaskId = ref<number | null>(null)
 const currentFilter = ref<Filter>('all')
+
+const editingTask = computed(() => {
+  return tasks.value.find((task) => task.id === editingTaskId.value) || null
+})
 
 // Save tasks to localStorage whenever tasks change
 watch(
@@ -52,6 +57,10 @@ const handleToggleTask = (id: number) => {
 
 const handleDeleteTask = (id: number) => {
   tasks.value = tasks.value.filter((task) => task.id !== id)
+
+  if (editingTaskId.value === id) {
+    editingTaskId.value = null
+  }
 }
 
 const completedCount = computed(() => {
@@ -63,51 +72,89 @@ const activeCount = computed(() => {
 })
 
 const clearCompletedTasks = () => {
-  tasks.value = tasks.value.filter((task) => !task.completed)
-}
+  const editingTaskWasCompleted = tasks.value.some(
+    (task) => task.id === editingTaskId.value && task.completed
+  )
 
+  tasks.value = tasks.value.filter((task) => !task.completed)
+
+  if (editingTaskWasCompleted) {
+    editingTaskId.value = null
+  }
+}
 const handleChangeFilter = (filter: Filter) => {
   currentFilter.value = filter
+}
+
+const handleEditTask = (id: number) => {
+  editingTaskId.value = id
+}
+
+const handleCancelEdit = () => {
+  editingTaskId.value = null
+}
+
+const handleUpdateTask = (updatedTask: NewTask) => {
+  if (!editingTaskId.value) {
+    return
+  }
+
+  const task = tasks.value.find((task) => task.id === editingTaskId.value)
+
+  if (task) {
+    task.name = updatedTask.name
+    task.description = updatedTask.description
+    task.quantity = updatedTask.quantity
+  }
+
+  editingTaskId.value = null
 }
 </script>
 <template>
   <main class="app">
     <h1>Task Tracker</h1>
-
-    <TaskForm @add-task="handleAddTask" />
-
+    <TaskForm 
+      :editing-task="editingTask" 
+      @add-task="handleAddTask" 
+      @update-task="handleUpdateTask"
+      @cancel-edit="handleCancelEdit"
+    />
     <section class="stats">
       <p>Total tasks: {{ tasks.length }}</p>
       <p>Completed tasks: {{ completedCount }}</p>
       <p>Active tasks: {{ activeCount }}</p>
     </section>
+
     <button :disabled="completedCount === 0" @click="clearCompletedTasks">
       Clear completed
     </button>
-    <TaskFilter
-      :current-filter="currentFilter"
-      @change-filter="handleChangeFilter"
-    />
+    <TaskFilter :current-filter="currentFilter" @change-filter="handleChangeFilter" />
 
-    <TaskList :tasks="filteredTasks" :current-filter="currentFilter" @delete-task="handleDeleteTask"
-      @toggle-task="handleToggleTask" />
+    <TaskList 
+      :tasks="filteredTasks" 
+      :current-filter="currentFilter" 
+      @delete-task="handleDeleteTask" 
+      @toggle-task="handleToggleTask"
+      @edit-task="handleEditTask"
+    />
   </main>
 </template>
 <style scoped>
-.app {
-  max-width: 700px;
-  margin: 40px auto;
-  padding: 24px;
-  font-family: Arial, sans-serif;
-}
+  .app {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+  }
 
-.stats {
-  display: flex;
-  gap: 16px;
-  margin: 16px 0;
-}
-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
+  .stats {
+    display: flex;
+    gap: 16px;
+    margin: 16px 0;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
 </style>
