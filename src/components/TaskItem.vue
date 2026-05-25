@@ -14,13 +14,14 @@ const emit = defineEmits<{
 
 <template>
   <li class="task-item">
-    <span :class="{ completed: task.completed }">
+    <span class="task-text" :class="{ completed: task.completed }">
       {{ task.name }} - {{ task.description }} - Qty: {{ task.quantity }}
     </span>
-    <input type="checkbox" :checked="task.completed" @change="emit('toggleTask', task.id)" />
-
-    <button @click="emit('deleteTask', task.id)">Delete</button>
-    <button @click="emit('editTask', task.id)">Edit</button>
+    <div class="task-actions">
+      <input type="checkbox" :checked="task.completed" @change="emit('toggleTask', task.id)" />
+      <button @click="emit('editTask', task.id)">Edit</button>
+      <button @click="emit('deleteTask', task.id)">Delete</button>
+    </div>
   </li>
 </template>
 <style scoped>
@@ -33,6 +34,10 @@ const emit = defineEmits<{
     border: 1px solid #ddd;
   }
 
+  .task-text {
+    flex: 1;
+  }
+
   .completed {
     text-decoration: line-through;
     color: gray;
@@ -41,5 +46,10 @@ const emit = defineEmits<{
   button {
     padding: 6px 10px;
     cursor: pointer;
+  }
+  .task-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
 </style>

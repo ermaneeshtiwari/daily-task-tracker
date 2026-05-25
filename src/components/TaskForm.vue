@@ -63,17 +63,19 @@ const addTask = () => {
       <input type="text" v-model="newTask.name" placeholder="Task name" required>
       <input type="text" v-model="newTask.description" placeholder="Description" required>
       <input type="number" v-model="newTask.quantity" min="1" required>
-
-      <button type="submit">
-        {{ editingTask ? 'Update Task' : 'Add Task' }}
-      </button>
-      <button
-        v-if="editingTask"
-        type="button"
-        @click="emit('cancelEdit')"
-      >
-        Cancel
-      </button>
+      <div class="form-actions">
+        <button type="submit">
+          {{ editingTask ? 'Update Task' : 'Add Task' }}
+        </button>
+        <button
+          v-if="editingTask"
+          type="button"
+          class="cancel-button"
+          @click="emit('cancelEdit')"o
+        >
+          Cancel
+        </button>
+      </div>
     </form>
   </div>
 </template>
@@ -92,5 +94,15 @@ const addTask = () => {
 .task-form button {
   padding: 10px;
   cursor: pointer;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.cancel-button {
+  background: white;
+  border: 1px solid #ccc;
 }
 </style>

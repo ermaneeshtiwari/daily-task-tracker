@@ -5,6 +5,7 @@ import type { Filter, Task } from '../types/task'
 defineProps<{
   tasks: Task[]
   currentFilter: Filter
+  searchText: string
 }>()
 
 const emit = defineEmits<{
@@ -16,7 +17,8 @@ const emit = defineEmits<{
 
 <template>
   <p v-if="tasks.length === 0" class="empty-message">
-    <span v-if="currentFilter === 'all'">No tasks yet.</span>
+    <span v-if="searchText.trim()">No matching tasks found.</span>
+    <span v-else-if="currentFilter === 'all'">No tasks yet.</span>
     <span v-else-if="currentFilter === 'active'">No active tasks.</span>
     <span v-else>No completed tasks.</span>
   </p>

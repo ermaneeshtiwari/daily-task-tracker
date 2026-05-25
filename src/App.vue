@@ -13,6 +13,8 @@ const tasks = ref<Task[]>(savedTasks ? JSON.parse(savedTasks) : [])
 const editingTaskId = ref<number | null>(null)
 const currentFilter = ref<Filter>('all')
 
+const searchText = ref('')
+
 const editingTask = computed(() => {
   return tasks.value.find((task) => task.id === editingTaskId.value) || null
 })
@@ -27,15 +29,28 @@ watch(
 )
 
 const filteredTasks = computed(() => {
+  let result = tasks.value
+
   if (currentFilter.value === 'active') {
-    return tasks.value.filter((task) => !task.completed)
+    result = result.filter((task) => !task.completed)
   }
 
   if (currentFilter.value === 'completed') {
-    return tasks.value.filter((task) => task.completed)
+    result = result.filter((task) => task.completed)
   }
 
-  return tasks.value
+  if (searchText.value.trim()) {
+    const search = searchText.value.trim().toLowerCase()
+
+    result = result.filter((task) => {
+      return (
+        task.name.toLowerCase().includes(search) ||
+        task.description.toLowerCase().includes(search)
+      )
+    })
+  }
+
+  return result
 })
 
 const handleAddTask = (task: NewTask) => {
@@ -82,6 +97,7 @@ const clearCompletedTasks = () => {
     editingTaskId.value = null
   }
 }
+
 const handleChangeFilter = (filter: Filter) => {
   currentFilter.value = filter
 }
@@ -128,11 +144,18 @@ const handleUpdateTask = (updatedTask: NewTask) => {
     <button :disabled="completedCount === 0" @click="clearCompletedTasks">
       Clear completed
     </button>
+    <input
+      class="search-input"
+      v-model="searchText"
+      type="text"
+      placeholder="Search tasks..."
+    />
     <TaskFilter :current-filter="currentFilter" @change-filter="handleChangeFilter" />
 
     <TaskList 
       :tasks="filteredTasks" 
-      :current-filter="currentFilter" 
+      :current-filter="currentFilter"
+      :search-text="searchText"
       @delete-task="handleDeleteTask" 
       @toggle-task="handleToggleTask"
       @edit-task="handleEditTask"
@@ -156,5 +179,12 @@ const handleUpdateTask = (updatedTask: NewTask) => {
   button:disabled {
     cursor: not-allowed;
     opacity: 0.5;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 10px;
+    margin: 16px 0;
+    border: 1px solid #ccc;
   }
 </style>
