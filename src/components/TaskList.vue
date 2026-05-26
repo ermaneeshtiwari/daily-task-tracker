@@ -23,14 +23,8 @@ const emit = defineEmits<{
     <span v-else>No completed tasks.</span>
   </p>
   <ul v-else class="task-list">
-    <TaskItem
-      v-for="task in tasks"
-      :key="task.id"
-      :task="task"
-      @delete-task="emit('deleteTask', $event)"
-      @toggle-task="emit('toggleTask', $event)"
-      @edit-task="emit('editTask', $event)"
-    />
+    <TaskItem v-for="task in tasks" :key="task.id" :task="task" @delete-task="emit('deleteTask', $event)"
+      @toggle-task="emit('toggleTask', $event)" @edit-task="emit('editTask', $event)" />
   </ul>
 </template>
 <style scoped>

@@ -11,12 +11,12 @@ const emit = defineEmits<{
 </script>
 
 <template>
-<div class="filters">
-    <button :class="{ active: currentFilter === 'all' }" @click="emit('changeFilter', 'all')">All</button>
-    <button :class="{ active: currentFilter === 'active' }" @click="emit('changeFilter', 'active')">Active</button>
-    <button :class="{ active: currentFilter === 'completed' }"
-        @click="emit('changeFilter', 'completed')">Completed</button>
-</div>
+    <div class="filters">
+        <button :class="{ active: currentFilter === 'all' }" @click="emit('changeFilter', 'all')">All</button>
+        <button :class="{ active: currentFilter === 'active' }" @click="emit('changeFilter', 'active')">Active</button>
+        <button :class="{ active: currentFilter === 'completed' }"
+            @click="emit('changeFilter', 'completed')">Completed</button>
+    </div>
 </template>
 <style scoped>
 .filters {

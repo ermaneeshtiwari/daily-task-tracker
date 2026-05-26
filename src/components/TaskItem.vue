@@ -25,31 +25,32 @@ const emit = defineEmits<{
   </li>
 </template>
 <style scoped>
-  .task-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 12px;
-    border: 1px solid #ddd;
-  }
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #ddd;
+}
 
-  .task-text {
-    flex: 1;
-  }
+.task-text {
+  flex: 1;
+}
 
-  .completed {
-    text-decoration: line-through;
-    color: gray;
-  }
+.completed {
+  text-decoration: line-through;
+  color: gray;
+}
 
-  button {
-    padding: 6px 10px;
-    cursor: pointer;
-  }
-  .task-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+button {
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 </style>

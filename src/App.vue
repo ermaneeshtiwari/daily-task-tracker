@@ -3,6 +3,8 @@ import { ref, computed, watch } from 'vue'
 import TaskForm from './components/TaskForm.vue';
 import TaskList from './components/TaskList.vue';
 import TaskFilter from './components/TaskFilter.vue';
+import TaskSearch from './components/TaskSearch.vue';
+import TaskStats from './components/TaskStats.vue'
 import type { Filter, Task, NewTask } from './types/task'
 
 const STORAGE_KEY = 'daily-task-tracker-tasks'
@@ -110,6 +112,10 @@ const handleCancelEdit = () => {
   editingTaskId.value = null
 }
 
+const handleUpdateSearch = (value: string) => {
+  searchText.value = value
+}
+
 const handleUpdateTask = (updatedTask: NewTask) => {
   if (!editingTaskId.value) {
     return
@@ -129,62 +135,44 @@ const handleUpdateTask = (updatedTask: NewTask) => {
 <template>
   <main class="app">
     <h1>Task Tracker</h1>
-    <TaskForm 
-      :editing-task="editingTask" 
-      @add-task="handleAddTask" 
+    <TaskForm
+      :editing-task="editingTask"
+      @add-task="handleAddTask"
       @update-task="handleUpdateTask"
       @cancel-edit="handleCancelEdit"
     />
-    <section class="stats">
-      <p>Total tasks: {{ tasks.length }}</p>
-      <p>Completed tasks: {{ completedCount }}</p>
-      <p>Active tasks: {{ activeCount }}</p>
-    </section>
+    <TaskStats
+      :total="tasks.length"
+      :completed="completedCount"
+      :active="activeCount"
+    />
 
     <button :disabled="completedCount === 0" @click="clearCompletedTasks">
       Clear completed
     </button>
-    <input
-      class="search-input"
-      v-model="searchText"
-      type="text"
-      placeholder="Search tasks..."
-    />
+    <TaskSearch :search-text="searchText" @update-search="handleUpdateSearch" />
     <TaskFilter :current-filter="currentFilter" @change-filter="handleChangeFilter" />
 
-    <TaskList 
-      :tasks="filteredTasks" 
+    <TaskList
+      :tasks="filteredTasks"
       :current-filter="currentFilter"
       :search-text="searchText"
-      @delete-task="handleDeleteTask" 
+      @delete-task="handleDeleteTask"
       @toggle-task="handleToggleTask"
       @edit-task="handleEditTask"
     />
   </main>
 </template>
 <style scoped>
-  .app {
-    max-width: 700px;
-    margin: 40px auto;
-    padding: 24px;
-    font-family: Arial, sans-serif;
-  }
+.app {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 24px;
+  font-family: Arial, sans-serif;
+}
 
-  .stats {
-    display: flex;
-    gap: 16px;
-    margin: 16px 0;
-  }
-
-  button:disabled {
-    cursor: not-allowed;
-    opacity: 0.5;
-  }
-
-  .search-input {
-    width: 100%;
-    padding: 10px;
-    margin: 16px 0;
-    border: 1px solid #ccc;
-  }
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
 </style>

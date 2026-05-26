@@ -67,12 +67,7 @@ const addTask = () => {
         <button type="submit">
           {{ editingTask ? 'Update Task' : 'Add Task' }}
         </button>
-        <button
-          v-if="editingTask"
-          type="button"
-          class="cancel-button"
-          @click="emit('cancelEdit')"o
-        >
+        <button v-if="editingTask" type="button" class="cancel-button" @click="emit('cancelEdit')" o>
           Cancel
         </button>
       </div>
