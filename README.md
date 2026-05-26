@@ -1,48 +1,90 @@
-# vue-project
+# Daily Task Tracker
 
-This template should help get you started developing with Vue 3 in Vite.
+A Vue 3 task tracker app built as a learning project using the Composition API and TypeScript.
 
-## Recommended IDE Setup
+## Features
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- Add new tasks
+- Edit existing tasks
+- Cancel edit mode
+- Delete tasks
+- Mark tasks as complete or active
+- Clear completed tasks
+- Filter tasks by All, Active, and Completed
+- Search tasks by name or description
+- Show total, active, and completed task counts
+- Save tasks in `localStorage`
+- Load saved tasks after page refresh
 
-## Recommended Browser Setup
+## Tech Stack
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- Vue 3
+- Composition API
+- TypeScript
+- Vite
+- CSS
+- LocalStorage
 
-## Type Support for `.vue` Imports in TS
+## Vue Concepts Practiced
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+- `ref`
+- `computed`
+- `watch`
+- `v-model`
+- `v-if`
+- `v-else-if`
+- `v-else`
+- `v-for`
+- props
+- emits
+- dynamic classes
+- component splitting
+- typed events
+- shared TypeScript types
 
-## Customize configuration
+## Components
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+```txt
+src/
+  components/
+    TaskFilter.vue
+    TaskForm.vue
+    TaskItem.vue
+    TaskList.vue
+    TaskSearch.vue
+    TaskStats.vue
+  types/
+    task.ts
+  App.vue
+  main.ts
+```
 
 ## Project Setup
+
+Install dependencies:
 
 ```sh
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+Run development server:
 
 ```sh
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+Run TypeScript check:
+
+```sh
+npm run type-check
+```
+
+Build for production:
 
 ```sh
 npm run build
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+## Current Status
 
-```sh
-npm run lint
-```
+The app is functional and includes task CRUD, filters, search, stats, edit mode, and localStorage persistence.
